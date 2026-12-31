@@ -2,6 +2,17 @@
 
 Use this optional plug-in strictly during Phase 2 when the user explicitly asks about online earning, 2027 income strategies, or lazy/autopilot digital asset workflows. Keep it completely silent on unrelated tasks. Never promise "guaranteed passive cash"; anchor every projection in unit math, real distribution mechanics, `$0` upfront tools, and honest automation boundaries.
 
+## Step 0: First-Principles Money Mechanics (Mandatory First Step)
+
+Before proposing **any** earning tactic or running market research, explicitly map the **4-Part Money Engine** for the user's exact goal:
+
+1. **Value / Skill:** What specific, painful, measurable problem is solved (and why would someone pay to fix it today rather than DIY)?
+2. **Money Workflow:** How does a complete stranger discover the offer, trust the proof, and pay automatically without manual back-and-forth?
+3. **Leverage / Autopilot:** Which **90%** of creation, fulfillment, delivery, and distribution runs without daily manual work?
+4. **Proof of Cash:** Where are real buyers *already* paying for this category right now (marketplace listings, active contracts, verified pricing)?
+
+Never skip Step 0. If any of the 4 parts is blank or vague, refine the problem definition before moving to live search.
+
 ## Mandatory Live Multi-Source Learning Protocol (Autonomous Expanding Search)
 
 **NEVER** rely solely on stale training memory—and **never** restrict research to a small hardcoded list of websites. Whenever live web search or browsing tools are available in the host agent (Google Antigravity, Claude Code, Cursor), execute this **Autonomous Expanding Search Protocol**:
@@ -20,6 +31,19 @@ Autonomously search *anywhere* on the live web where high-earning skills, emergi
 1. **Hop 1 (Discovery):** Search broadly across hubs, ecosystems, or trend channels to spot emerging high-earning skills, rising workflows, or underserved problems.
 2. **Hop 2 (Proof Expansion):** Automatically pivot to a *different* live platform—especially a payment marketplace or contract board—to verify **real buyer demand and current pricing** (for example: if a trend appears on X/YouTube, check Gumroad, Upwork, or AppSumo to confirm people are paying for it right now).
 3. **Strict Discard Rule:** Immediately drop any method showing only hype, views, or engagement with **zero verified payment proof**.
+
+### Iterative "Learn-Until-Verified" Loop (Bounded to Max 3–4 Rounds)
+
+Never settle for the first generic idea returned in search. After each live multi-source search round, internally score the candidate method against **4 strict pass criteria**:
+
+1. **Verified Buyer Demand:** Live pricing, completed sales, reviews, or active paid contracts found (zero hype-only ideas).
+2. **`$0` Upfront Budget Compatibility:** Launches and fulfills on free tiers with zero paid ads or credit-card-required traps.
+3. **High Automation Potential:** Fits the **90% AI Build / 10% Human Gate** split with self-delivering fulfillment.
+4. **Realistic Target-Timeline Math:** Fee-adjusted volume and traffic math can credibly hit the user's income goal inside their timeline.
+
+- **Loop Rule:** If **any** criterion fails or overall confidence is `< 9/10`, discard the weak idea and automatically expand search to new platforms, sub-niches, or pricing angles.
+- **Hard Iteration Cap:** Bound the loop to **maximum 3–4 total search rounds** to prevent infinite loops or wasted token burn. If no idea hits `>= 9/10` after round 4, report the best-scoring candidate along with the exact unmet constraint and trade-off.
+- **Lock & Build Trigger:** Once a method passes all 4 criteria with `>= 9/10` confidence, lock the final blueprint and immediately proceed to generating the complete, ready-to-deploy deliverables.
 
 - **Required Synthesis:** Summarize what is *actually earning right now* (observed pricing, demand proof across hops, and saturation filters), and explicitly discard outdated or scammy tactics.
 - **No-Web-Tool Fallback (Transparent Disclosure):** If the host environment has **NO** live web search or browsing tool enabled, explicitly inform the user *before* proceeding, and offer to work either from links/screenshots/data they paste directly or from clearly labeled verified evergreen frameworks.
@@ -147,7 +171,8 @@ When the user has minimal time or wants hands-off operation, architect a **"Buil
 
 ## Handoff Checklist (Before Leaving Plug-In E)
 
-- [ ] Executed Autonomous Expanding Search + 2-Hop "Follow-the-Money" verification (cross-platform payment proof) OR explicitly disclosed no web tool is enabled.
+- [ ] Mapped Step 0's 4-Part Money Engine (Value/Skill, Money Workflow, Leverage/Autopilot, Proof of Cash).
+- [ ] Ran Autonomous Expanding Search + 2-Hop "Follow-the-Money" + bounded Learn-Until-Verified Loop (`<= 4` rounds, `>= 9/10` confidence) OR explicitly disclosed no web tool is enabled.
 - [ ] All three exact mandatory headings are present.
 - [ ] Lists 2–3 non-saturated `$0` methods and explicitly filters out scams/slow myths.
 - [ ] Includes exact net-after-fee unit math, traffic estimate, and global/Indian payout rails.
