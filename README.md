@@ -33,7 +33,7 @@ Each checkpoint requires explicit approval (`"GO"` or `"NEXT"`) before advancing
 Replace `<GITHUB_USERNAME>` with the GitHub owner hosting your fork or repository:
 
 ```bash
-npx skills add <GITHUB_USERNAME>/polymath-architect-skill
+npx skills add kushwahavars01-a11y/polymath-architect-skill
 ```
 
 ### Manual Copy Installation
