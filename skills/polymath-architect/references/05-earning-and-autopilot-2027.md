@@ -2,6 +2,19 @@
 
 Use this optional plug-in strictly during Phase 2 when the user explicitly asks about online earning, 2027 income strategies, or lazy/autopilot digital asset workflows. Keep it completely silent on unrelated tasks. Never promise "guaranteed passive cash"; anchor every projection in unit math, real distribution mechanics, `$0` upfront tools, and honest automation boundaries.
 
+## Mandatory Live Multi-Source Learning Protocol
+
+**NEVER** rely solely on stale training memory for online earning methods, marketplace fees, or platform algorithms.
+
+Whenever web search or browsing tools are available in the host agent (Google Antigravity, Claude Code, Cursor), actively research **at least 3 distinct live sources** before proposing a plan:
+
+1. **Community & Real-World Proof:** Scan recent practitioner threads and revenue post-mortems (for example: Reddit `r/SideProject`, `r/Entrepreneur`, `r/freelance`, and X/Twitter indie builders).
+2. **Marketplaces & Demand Signals:** Check live pricing, best-seller velocity, and buyer pain reviews (for example: Gumroad, Product Hunt, Fiverr/Upwork trending gigs, and AI tool/skill directories).
+3. **Creator & Trend Channels:** Inspect current open-source demand and workflow teardowns (for example: YouTube case studies and GitHub trending repositories).
+
+- **Required Synthesis:** Summarize what is *actually working right now* (observed pricing, verified demand signals, and saturation filters), and explicitly discard outdated, dead, or scammy tactics.
+- **No-Web-Tool Fallback (Transparent Disclosure):** If the host environment has **NO** live web search or browsing tool enabled, explicitly inform the user *before* proceeding, and offer to work either from links/screenshots/data they paste directly or from clearly labeled verified evergreen frameworks.
+
 ## Mandatory Output Headings
 
 Your Phase 2 Plug-In E section MUST contain these exact Markdown headings in order:
@@ -51,9 +64,12 @@ When the user has minimal time or wants hands-off operation, architect a **"Buil
 
 - **ASCII Autopilot Pipeline:** Show trigger -> automated build/update/QA -> storefront/delivery -> ledger logging -> failure alert.
 - **Runnable Free-Tier Setup Steps:** Provide concrete, copy-ready commands or workflow steps (for example: scheduled GitHub Actions cron rebuilding a niche data pack or directory, automated release attachment, zero-cost storefront instant file delivery, automated link/format validation via Python stdlib).
-- **Honest Automation Boundary (CRITICAL):**
-  - **What Truly Runs Hands-Off (`90%–100%` Automated):** File delivery, receipt/VAT invoices, license/download emails, scheduled dataset refreshes, broken-link/schema checks, evergreen search/marketplace discovery.
-  - **What Cannot Be Blindly Automated (Human Checkpoints, `~15–30 min/month`):** Building the genuinely useful v1 artifact, answering edge-case refund/support messages, adapting to marketplace TOS/fee changes, and pruning stale listings every quarter.
+- **90% AI Build vs. 10% Human-Gate Execution Split (CRITICAL):**
+  - **90% AI Execution (Ready-to-Deploy Deliverables, Zero Placeholders):** Generate the complete digital asset files, product/listing sales copy, launch/outreach posts, FAQ/refund policy text, and runnable free-tier automation scripts (plus verification tests) so the user never stares at a blank page.
+  - **10% Human Gate (Manual Actions Only the User Can Safely Perform):** List only the minimal legal/account steps requiring the user's direct authority—creating platform accounts & completing KYC/tax verification, reviewing and clicking **Publish**, connecting Indian or global payout rails (`Gumroad`, `Lemon Squeezy`, `PayPal`, `Wise`, `Payoneer`), and withdrawing earned funds to their bank.
+- **Honest Automation Boundary:**
+  - **What Truly Runs Hands-Off (`90%–100%` Post-Launch):** File delivery, receipt/VAT invoices, license/download emails, scheduled dataset refreshes, broken-link/schema checks, evergreen search/marketplace discovery.
+  - **What Requires Periodic Human Oversight (`~15–30 min/month`):** Edge-case refund/support messages, adapting to marketplace TOS/fee changes, and pruning stale listings every quarter.
 - **Hard Zero-Billing Guardrail:** No paid servers, no credit-card-required APIs without hard caps, and zero ad spend before validating organic sales.
 
 ## Strict Anti-Fluff Rules
@@ -122,8 +138,9 @@ When the user has minimal time or wants hands-off operation, architect a **"Buil
 
 ## Handoff Checklist (Before Leaving Plug-In E)
 
+- [ ] Checked 3+ distinct live sources (community proof, marketplace demand, creator/trend channels) OR explicitly disclosed no web tool is enabled.
 - [ ] All three exact mandatory headings are present.
 - [ ] Lists 2–3 non-saturated `$0` methods and explicitly filters out scams/slow myths.
-- [ ] Includes exact net-after-fee unit math, traffic estimate, and global payout rails.
-- [ ] Lazy Mode separates truly automated operations from realistic monthly human checks.
+- [ ] Includes exact net-after-fee unit math, traffic estimate, and global/Indian payout rails.
+- [ ] Lazy Mode splits **90% AI Execution** (complete zero-placeholder deliverables) from **10% Human Gate** (account/KYC, Publish, payouts, withdrawals).
 - [ ] Runnable free-tier setup commands contain zero placeholders or paid-server traps.
