@@ -1,13 +1,18 @@
-# Polymath Architect Skill (v4.0 — Self-Evolving Universal Engine)
+# Polymath Architect Skill (v4.1 — Self-Evolving Universal Engine)
 
-A **self-evolving, domain-agnostic Universal Polymath Agent Skill** built for **any field**—business strategy, software engineering, studying, fitness, product design, research, content creation, or personal operations. It always runs on a universal first-principles backbone (`00-universal-engine.md`), dynamically assembles a custom 2–3 discipline Skill Stack tailored to your exact goal, loads built-in or custom domain plug-ins only when relevant, and safely learns your unique thinking style over time.
+A **self-evolving, domain-agnostic Universal Polymath Agent Skill** built for **any field**—business strategy, software engineering, studying, fitness, product design, research, content creation, or personal operations. It opens with a clean, jargon-free creative showcase, keeps all plug-ins strictly silent until genuinely needed, always runs on a universal first-principles backbone (`00-universal-engine.md`), dynamically assembles a custom 2–3 discipline Skill Stack tailored to your exact goal, and safely learns your unique thinking style over time.
 
-## What's New in v4.0 — Self-Evolving Engine
+## What's New in v4.1
+
+- **Phase 0 Creative Onboarding:** Greeting the skill or asking what it can do never dumps dry file lists or technical menus—it opens with 5 creative, diverse possibilities, a 1-line explanation of how it adapts, self-corrects, and evolves, and an open prompt to tackle your first idea.
+- **Silent Opt-In Plug-Ins:** Pre-built plug-ins (`01`–`04`) and saved `references/custom/` skills stay completely invisible by default. Nothing old is ever listed or forced onto you—plug-ins load *only* when explicitly requested or unmistakably required, otherwise every run starts fresh on `00-universal-engine.md`.
+
+## Core Self-Evolving Architecture (v4.0+)
 
 - **Phase 4 Auto-Plug-In Builder (Opt-In):** After finishing a task in a brand-new domain, the skill asks whether to save your tailored framework as a reusable plug-in inside `references/custom/<slug>.md` (following `references/custom/PLUGIN_TEMPLATE.md`).
-- **Persistent Learning Log (`.polymath_cache/EVOLUTION_LOG.md`):** Records your approved preferences, constraints, tone, and recurring corrections—automatically scanned and applied at the start of every future Phase 1 run.
+- **Persistent Learning Log (`.polymath_cache/EVOLUTION_LOG.md`):** Records your approved preferences, constraints, tone, and recurring corrections—quietly checked and applied during future runs.
 - **Self-Evolution Safety Lock:** Core files (`SKILL.md`, `00-universal-engine.md`, built-in `01`–`04` plug-ins, `PLUGIN_TEMPLATE.md`, and `verify_gate.py`) can **never** be overwritten by self-evolution.
-- **Custom Plug-In Gate (`--validate-plugin`):** `verify_gate.py` v4.0 validates every auto-generated plug-in for Trigger Keywords, Mandatory Domain Headings, a Good vs. Bad Example, Guardrails, zero placeholders, and zero AI clichés before saving.
+- **Custom Plug-In Gate (`--validate-plugin`):** `verify_gate.py` validates every auto-generated plug-in for Trigger Keywords, Mandatory Domain Headings, a Good vs. Bad Example, Guardrails, zero placeholders, and zero AI clichés before saving.
 - **Full v3.1 Backbone Retained:** Execution modes (`--deep`, `--fast`, `--audit`), Silent Red-Team Critic Loop (`>= 9/10`), dual persistence (`STATE.md` + `HANDOFF.json`), and optional `--pillars` validation.
 
 ## Reference Architecture

@@ -97,8 +97,8 @@ jobs:
               print(f"ERROR: Unexpected name '{fields['name']}' (expected 'polymath-architect').", file=sys.stderr)
               sys.exit(1)
 
-          if fields["version"] != "4.0.0":
-              print(f"ERROR: Unexpected version '{fields['version']}' (expected '4.0.0').", file=sys.stderr)
+          if fields["version"] != "4.1.0":
+              print(f"ERROR: Unexpected version '{fields['version']}' (expected '4.1.0').", file=sys.stderr)
               sys.exit(1)
 
           print("YAML frontmatter valid:", ", ".join(sorted(fields.keys())))
