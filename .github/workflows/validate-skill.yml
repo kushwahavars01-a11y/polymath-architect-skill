@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate SKILL.md, Universal Engine, Plug-Ins, and verify_gate.py
+    name: Validate SKILL.md, References, Custom Template, and verify_gate.py
     runs-on: ubuntu-latest
 
     steps:
@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Verify SKILL.md, universal backbone, and all optional plug-ins exist
+      - name: Verify SKILL.md, universal backbone, plug-ins, and custom template exist
         shell: bash
         run: |
           set -euo pipefail
@@ -37,6 +37,7 @@ jobs:
             "skills/polymath-architect/references/02-story-and-visual-director.md"
             "skills/polymath-architect/references/03-system-and-automation-arch.md"
             "skills/polymath-architect/references/04-growth-and-monetization.md"
+            "skills/polymath-architect/references/custom/PLUGIN_TEMPLATE.md"
             "skills/polymath-architect/scripts/verify_gate.py"
           )
 
@@ -96,12 +97,14 @@ jobs:
               print(f"ERROR: Unexpected name '{fields['name']}' (expected 'polymath-architect').", file=sys.stderr)
               sys.exit(1)
 
-          if fields["version"] != "3.1.0":
-              print(f"ERROR: Unexpected version '{fields['version']}' (expected '3.1.0').", file=sys.stderr)
+          if fields["version"] != "4.0.0":
+              print(f"ERROR: Unexpected version '{fields['version']}' (expected '4.0.0').", file=sys.stderr)
               sys.exit(1)
 
           print("YAML frontmatter valid:", ", ".join(sorted(fields.keys())))
           PY
 
-      - name: Compile verify_gate.py cleanly
-        run: python -m py_compile skills/polymath-architect/scripts/verify_gate.py
+      - name: Compile verify_gate.py and validate custom plug-in template
+        run: |
+          python -m py_compile skills/polymath-architect/scripts/verify_gate.py
+          python skills/polymath-architect/scripts/verify_gate.py --validate-plugin skills/polymath-architect/references/custom/PLUGIN_TEMPLATE.md

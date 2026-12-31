@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic cross-platform validation gate (v3.1) for polymath-architect.
+"""Deterministic cross-platform validation gate (v4.0) for polymath-architect.
 
 Uses only the Python standard library (pathlib, argparse, re, json, sys) so it
 runs identically on Windows, macOS, and Linux under Python 3.
@@ -137,6 +137,28 @@ def find_pattern_errors(
     return errors
 
 
+def validate_base_text(content: str) -> list[str]:
+    """Shared structural checks for drafts and custom plug-ins."""
+    errors: list[str] = []
+
+    char_count = len(content.strip())
+    if char_count < MIN_CHAR_COUNT:
+        errors.append(
+            f"File is too short ({char_count} characters). Minimum required length is {MIN_CHAR_COUNT} characters."
+        )
+
+    errors.extend(find_pattern_errors(content, PLACEHOLDER_PATTERNS, "Banned placeholder"))
+    errors.extend(find_pattern_errors(content, ANTI_FLUFF_PATTERNS, "Anti-fluff cliché"))
+
+    fence_count = content.count("```")
+    if fence_count % 2 != 0:
+        errors.append(
+            f"Unbalanced Markdown code fences: found {fence_count} occurrences of ``` (must be even)."
+        )
+
+    return errors
+
+
 def validate_handoff_json(handoff_path: Path) -> list[str]:
     """Validate that HANDOFF.json exists, is UTF-8, and parses as a JSON object."""
     if not handoff_path.exists():
@@ -166,6 +188,52 @@ def validate_handoff_json(handoff_path: Path) -> list[str]:
     return []
 
 
+def validate_custom_plugin(plugin_path: Path) -> list[str]:
+    """Validate a custom domain plug-in against PLUGIN_TEMPLATE.md requirements."""
+    if not plugin_path.exists():
+        return [f"Custom plug-in file not found: {plugin_path}"]
+    if not plugin_path.is_file():
+        return [f"Custom plug-in path is not a regular file: {plugin_path}"]
+
+    try:
+        content = plugin_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        return [f"Unable to read custom plug-in '{plugin_path}': {exc}"]
+    except UnicodeDecodeError as exc:
+        return [f"Custom plug-in '{plugin_path}' is not valid UTF-8: {exc}"]
+
+    errors = validate_base_text(content)
+    headings = [h.lower() for h in extract_headings(content)]
+
+    if not any("trigger keyword" in h for h in headings):
+        errors.append(
+            "Missing required custom plug-in heading containing 'Trigger Keywords' "
+            "(expected format like '## Domain Trigger Keywords')."
+        )
+
+    if not any("mandatory" in h and "heading" in h for h in headings):
+        errors.append(
+            "Missing required custom plug-in heading containing 'Mandatory Domain Headings' "
+            "(expected format like '## Mandatory Domain Headings')."
+        )
+
+    has_combined_example = any("good" in h and "bad" in h for h in headings)
+    has_split_example = any("good" in h for h in headings) and any("bad" in h for h in headings)
+    if not (has_combined_example or has_split_example):
+        errors.append(
+            "Missing required custom plug-in 'Good vs. Bad Example' section heading "
+            "(expected format like '## Good vs. Bad Example')."
+        )
+
+    if not any("guardrail" in h for h in headings):
+        errors.append(
+            "Missing required custom plug-in heading containing 'Guardrails' "
+            "(expected format like '## Domain-Specific Guardrails')."
+        )
+
+    return errors
+
+
 def validate_draft(
     phase: int,
     file_path: Path,
@@ -174,7 +242,7 @@ def validate_draft(
     mode: str | None = None,
     state_raw: str = ".polymath_cache/STATE.md",
 ) -> tuple[list[str], list[str]]:
-    """Run all deterministic v3.1 validation checks and return (errors, warnings)."""
+    """Run all deterministic v4.0 validation checks and return (errors, warnings)."""
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -190,20 +258,7 @@ def validate_draft(
     except UnicodeDecodeError as exc:
         return [f"Draft file '{file_path}' is not valid UTF-8: {exc}"], warnings
 
-    char_count = len(content.strip())
-    if char_count < MIN_CHAR_COUNT:
-        errors.append(
-            f"Draft is too short ({char_count} characters). Minimum required length is {MIN_CHAR_COUNT} characters."
-        )
-
-    errors.extend(find_pattern_errors(content, PLACEHOLDER_PATTERNS, "Banned placeholder"))
-    errors.extend(find_pattern_errors(content, ANTI_FLUFF_PATTERNS, "Anti-fluff cliché"))
-
-    fence_count = content.count("```")
-    if fence_count % 2 != 0:
-        errors.append(
-            f"Unbalanced Markdown code fences: found {fence_count} occurrences of ``` (must be even)."
-        )
+    errors.extend(validate_base_text(content))
 
     headings = extract_headings(content)
 
@@ -251,19 +306,19 @@ def validate_draft(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Validate polymath-architect v3.1 Universal Engine and optional plug-in drafts."
+        description="Validate polymath-architect v4.0 drafts, state files, and auto-generated custom plug-ins."
     )
     parser.add_argument(
         "--phase",
         type=int,
-        required=True,
+        default=None,
         choices=(2, 3),
-        help="Workflow phase to validate (2 or 3).",
+        help="Workflow phase to validate (2 or 3). Required unless running --validate-plugin standalone.",
     )
     parser.add_argument(
         "--file",
-        required=True,
-        help="Path to the Markdown draft file (e.g., .polymath_cache/stage_draft.md).",
+        default=None,
+        help="Path to the Markdown draft file (e.g., .polymath_cache/stage_draft.md). Required unless running --validate-plugin standalone.",
     )
     parser.add_argument(
         "--pillars",
@@ -286,6 +341,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=".polymath_cache/STATE.md",
         help="Path to persistent STATE.md file (default: .polymath_cache/STATE.md).",
     )
+    parser.add_argument(
+        "--validate-plugin",
+        default=None,
+        help="Optional path to a custom plug-in Markdown file in references/custom/ to validate its structure.",
+    )
     return parser
 
 
@@ -293,40 +353,62 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
-    draft_path = Path(args.file)
-    errors, warnings = validate_draft(
-        phase=args.phase,
-        file_path=draft_path,
-        pillars_raw=args.pillars,
-        handoff_raw=args.handoff,
-        mode=args.mode,
-        state_raw=args.state,
-    )
+    has_draft_args = args.phase is not None or args.file is not None
+    if not args.validate_plugin and not (args.phase is not None and args.file is not None):
+        parser.error("Either --validate-plugin <path> or both --phase and --file are required.")
+    if has_draft_args and (args.phase is None or args.file is None):
+        parser.error("When validating a draft, both --phase and --file must be provided.")
 
-    for warning in warnings:
-        print(f"WARNING: {warning}", file=sys.stderr)
+    exit_code = 0
 
-    if errors:
-        print(f"VALIDATION GATE FAILED (Phase {args.phase}):", file=sys.stderr)
-        for err in errors:
-            print(f"- {err}", file=sys.stderr)
-        return 1
-
-    char_count = len(draft_path.read_text(encoding="utf-8").strip())
-    details: list[str] = [f"Phase {args.phase}"]
-    if args.mode:
-        details.append(f"mode={args.mode}")
-    if args.phase == 2:
-        plugins, _ = parse_pillars(args.pillars)
-        if plugins:
-            details.append(f"scope=UNIVERSAL+{','.join(plugins)}")
+    if args.validate_plugin:
+        plugin_path = Path(args.validate_plugin)
+        plugin_errors = validate_custom_plugin(plugin_path)
+        if plugin_errors:
+            print(f"PLUGIN VALIDATION FAILED ({plugin_path}):", file=sys.stderr)
+            for err in plugin_errors:
+                print(f"- {err}", file=sys.stderr)
+            exit_code = 1
         else:
-            details.append("scope=UNIVERSAL")
-    if args.handoff:
-        details.append("handoff=OK")
-    details.append(f"{char_count} chars")
-    print(f"VALIDATION GATE PASSED ({', '.join(details)}).")
-    return 0
+            p_chars = len(plugin_path.read_text(encoding="utf-8").strip())
+            print(f"PLUGIN VALIDATION PASSED ({plugin_path}, {p_chars} chars).")
+
+    if args.phase is not None and args.file is not None:
+        draft_path = Path(args.file)
+        errors, warnings = validate_draft(
+            phase=args.phase,
+            file_path=draft_path,
+            pillars_raw=args.pillars,
+            handoff_raw=args.handoff,
+            mode=args.mode,
+            state_raw=args.state,
+        )
+
+        for warning in warnings:
+            print(f"WARNING: {warning}", file=sys.stderr)
+
+        if errors:
+            print(f"VALIDATION GATE FAILED (Phase {args.phase}):", file=sys.stderr)
+            for err in errors:
+                print(f"- {err}", file=sys.stderr)
+            exit_code = 1
+        else:
+            char_count = len(draft_path.read_text(encoding="utf-8").strip())
+            details: list[str] = [f"Phase {args.phase}"]
+            if args.mode:
+                details.append(f"mode={args.mode}")
+            if args.phase == 2:
+                plugins, _ = parse_pillars(args.pillars)
+                if plugins:
+                    details.append(f"scope=UNIVERSAL+{','.join(plugins)}")
+                else:
+                    details.append("scope=UNIVERSAL")
+            if args.handoff:
+                details.append("handoff=OK")
+            details.append(f"{char_count} chars")
+            print(f"VALIDATION GATE PASSED ({', '.join(details)}).")
+
+    return exit_code
 
 
 if __name__ == "__main__":

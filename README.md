@@ -1,19 +1,14 @@
-# Polymath Architect Skill (v3.1 — Universal Engine)
+# Polymath Architect Skill (v4.0 — Self-Evolving Universal Engine)
 
-A **domain-agnostic Universal Polymath Agent Skill** for **any field**—business strategy, software engineering, studying, fitness, product design, research, content creation, or personal operations. Instead of forcing every user into rigid coding or video templates, it always runs on a universal first-principles backbone (`00-universal-engine.md`) and dynamically assembles a custom 2–3 discipline Skill Stack tailored to your exact goal, loading optional domain plug-ins only when relevant.
+A **self-evolving, domain-agnostic Universal Polymath Agent Skill** built for **any field**—business strategy, software engineering, studying, fitness, product design, research, content creation, or personal operations. It always runs on a universal first-principles backbone (`00-universal-engine.md`), dynamically assembles a custom 2–3 discipline Skill Stack tailored to your exact goal, loads built-in or custom domain plug-ins only when relevant, and safely learns your unique thinking style over time.
 
-## Core Design (v3.1)
+## What's New in v4.0 — Self-Evolving Engine
 
-- **Universal Backbone (Always Active):** `references/00-universal-engine.md` structures *any* goal into First-Principles Deconstruction, dynamic Cross-Domain Synthesis (Far Transfer), Execution Blueprint & Milestones, and Failure Modes & Guardrails.
-- **Dynamic Custom Skill Stack:** In Phase 1, the skill detects your actual domain and picks 2–3 relevant disciplines (for example: *exam prep* -> Cognitive Science + Pareto QA + Athletic Taper; *fitness cut* -> Exercise Physiology + Behavioral Habit Design + Meal-Prep Logistics).
-- **Optional Domain Plug-Ins (Never Forced):** Specialized references load *only* when your request directly involves them (`A` Research/Wedges, `B` Story/Visuals, `C` Systems/Automation, `D` Growth/Monetization).
-- **3 Execution Modes:**
-  - `--deep` *(default)*: Full 3-Phase workflow with hard `[CHECKPOINT 1]` and `[CHECKPOINT 2]` stops.
-  - `--fast`: Single-pass compressed blueprint + immediate action steps (skips checkpoints, still runs `verify_gate.py`).
-  - `--audit`: Brutal red-team critique of an existing plan, routine, script, or codebase with exact line-by-line fixes.
-- **Silent Red-Team Critic Loop:** Scores every Phase 2 and Phase 3 draft out of 10 on **Specificity**, **Zero-Fluff**, and **Actionability**, silently rewriting anything below `9/10`.
-- **Dual Persistence in `.polymath_cache/`:** Human-readable `STATE.md` + machine-readable `HANDOFF.json` (`schema_version: "3.1"`).
-- **Universal Validation Gate (`verify_gate.py` v3.1):** `--pillars` is completely optional; validates Universal Engine headings by default (or `UNIVERSAL`), verifies optional plug-in headings when passed, blocks banned placeholders and AI clichés, checks balanced code fences, validates `HANDOFF.json`, and enforces `STATE.md` in `--deep` mode.
+- **Phase 4 Auto-Plug-In Builder (Opt-In):** After finishing a task in a brand-new domain, the skill asks whether to save your tailored framework as a reusable plug-in inside `references/custom/<slug>.md` (following `references/custom/PLUGIN_TEMPLATE.md`).
+- **Persistent Learning Log (`.polymath_cache/EVOLUTION_LOG.md`):** Records your approved preferences, constraints, tone, and recurring corrections—automatically scanned and applied at the start of every future Phase 1 run.
+- **Self-Evolution Safety Lock:** Core files (`SKILL.md`, `00-universal-engine.md`, built-in `01`–`04` plug-ins, `PLUGIN_TEMPLATE.md`, and `verify_gate.py`) can **never** be overwritten by self-evolution.
+- **Custom Plug-In Gate (`--validate-plugin`):** `verify_gate.py` v4.0 validates every auto-generated plug-in for Trigger Keywords, Mandatory Domain Headings, a Good vs. Bad Example, Guardrails, zero placeholders, and zero AI clichés before saving.
+- **Full v3.1 Backbone Retained:** Execution modes (`--deep`, `--fast`, `--audit`), Silent Red-Team Critic Loop (`>= 9/10`), dual persistence (`STATE.md` + `HANDOFF.json`), and optional `--pillars` validation.
 
 ## Reference Architecture
 
@@ -21,9 +16,9 @@ A **domain-agnostic Universal Polymath Agent Skill** for **any field**—busines
 
 | File | Purpose |
 | :--- | :--- |
-| `references/00-universal-engine.md` | Domain-agnostic framework: First-Principles Deconstruction, dynamic 2–3 discipline Far Transfer, Execution Blueprint & Milestones, Failure Modes & Guardrails. |
+| `references/00-universal-engine.md` | First-Principles Deconstruction, dynamic 2–3 discipline Far Transfer synthesis, Execution Blueprint & Milestones, Failure Modes & Guardrails. |
 
-### Optional Domain Plug-Ins (Loaded ONLY When Relevant)
+### Built-In Optional Plug-Ins (Loaded ONLY When Relevant)
 
 | Code | Plug-In | Reference File | Loaded When Goal Involves... |
 | :--- | :--- | :--- | :--- |
@@ -31,6 +26,14 @@ A **domain-agnostic Universal Polymath Agent Skill** for **any field**—busines
 | `B` | Story & Visual Director | `references/02-story-and-visual-director.md` | Scripts, character/background locks (`C1`, `BG1`), 5s beats, image/motion prompts, CTR packaging |
 | `C` | System & Automation Architect | `references/03-system-and-automation-arch.md` | Free-tier pipelines, ASCII data flow, modular specs, idempotency, verification/recovery commands |
 | `D` | Growth, SEO & Monetization | `references/04-growth-and-monetization.md` | Platform/SEO triggers, posting cadence, retention/conversion fixes, zero-ad revenue ladders |
+
+### Custom Self-Evolving Plug-Ins
+
+| Path | Purpose |
+| :--- | :--- |
+| `references/custom/PLUGIN_TEMPLATE.md` | Strict blueprint required for every auto-generated or community-contributed custom domain plug-in. |
+| `references/custom/<slug>.md` | User-saved domain plug-ins auto-discovered via Trigger Keywords in Phase 1. |
+| `.polymath_cache/EVOLUTION_LOG.md` | Append-only log of user preferences and corrections applied automatically on future runs. |
 
 ## Installation
 
@@ -73,7 +76,9 @@ npx skills add kushwahavars01-a11y/polymath-architect-skill
 │       │   ├── 01-research-and-gap-hunter.md
 │       │   ├── 02-story-and-visual-director.md
 │       │   ├── 03-system-and-automation-arch.md
-│       │   └── 04-growth-and-monetization.md
+│       │   ├── 04-growth-and-monetization.md
+│       │   └── custom/
+│       │       └── PLUGIN_TEMPLATE.md
 │       └── scripts/
 │           └── verify_gate.py
 ├── LICENSE
@@ -81,42 +86,42 @@ npx skills add kushwahavars01-a11y/polymath-architect-skill
 └── README.md
 ```
 
-## Example Trigger Prompts (Across Any Field)
+## Example Trigger Prompts
 
-- **Studying & Exam Prep (Universal Only):** *"`--deep` Build an 8-week study system to pass a hard engineering certification while working 45 hours/week with $0 extra course spend."*
+- **Studying & Exam Prep (Universal + Auto-Save Option):** *"`--deep` Build an 8-week study system to pass a hard engineering certification while working 45 hours/week with $0 extra course spend."*
 - **Fitness & Habit Design (Universal Only):** *"`--fast` Design a 12-week fat-loss and strength maintenance schedule around 4 mornings/week and home dumbbells."*
 - **Startup Launch (Universal + Plug-Ins A, D):** *"`--deep` Plan a zero-ad beta launch for a niche B2B scheduling tool—find an unfair positioning wedge and a 45-day monetization ladder."*
 - **Coding & Automation Pipeline (Universal + Plug-In C):** *"`--deep` Architect an idempotent, free-tier GitHub Actions pipeline that validates Markdown specs and generates weekly release bundles."*
 - **Content Production (Universal + Plug-Ins B, D):** *"`--deep` Build a 60-second explainer script using locked 5-second visual beats plus a high-CTR YouTube packaging and retention plan."*
-- **Brutal Critique (Any Domain):** *"`--audit` Red-team this product roadmap / workout split / Python pipeline and give exact line-by-line fixes."*
-- **Resume Interrupted Work:** *"Resume from `.polymath_cache/STATE.md` and `.polymath_cache/HANDOFF.json`."*
+- **Brutal Critique (Any Domain):** *"`--audit` Red-team this product roadmap / workout split / Python pipeline with exact line-by-line fixes."*
 
 ## Running the Validation Gate Directly
 
 ```bash
 PY_BIN=$(command -v python3 || command -v python)
 
-# Universal domain-agnostic run (--pillars omitted or set to UNIVERSAL)
+# Universal domain-agnostic Phase 2 run
 "$PY_BIN" skills/polymath-architect/scripts/verify_gate.py --phase 2 --mode deep --file .polymath_cache/stage_draft.md --handoff .polymath_cache/HANDOFF.json
 
-# With optional plug-ins (example: A,C)
+# With optional built-in plug-ins (example: A,C)
 "$PY_BIN" skills/polymath-architect/scripts/verify_gate.py --phase 2 --mode deep --file .polymath_cache/stage_draft.md --pillars A,C --handoff .polymath_cache/HANDOFF.json
 
-# Phase 3 Master Action Pack
-"$PY_BIN" skills/polymath-architect/scripts/verify_gate.py --phase 3 --mode deep --file .polymath_cache/stage_draft.md --handoff .polymath_cache/HANDOFF.json
+# Validate a newly generated or community custom plug-in
+"$PY_BIN" skills/polymath-architect/scripts/verify_gate.py --validate-plugin skills/polymath-architect/references/custom/<slug>.md
 ```
 
-`verify_gate.py` uses only the Python 3 standard library (`pathlib`, `argparse`, `re`, `json`, `sys`) and checks:
+## Contributing New Custom Plug-Ins (Community PRs)
 
-- Minimum length of 300 characters
-- Zero banned placeholders (`TODO`, `TBD`, `[insert ...]`, `[your ...]`)
-- Anti-Fluff Detector blocking generic AI clichés (`in today's fast-paced world`, `delve into`, `game-changer`, `unlock the power of`, `tapestry of`)
-- Balanced Markdown code fences (even count of triple backticks)
-- Universal Phase 2 headings (`First-Principles`, `Execution Blueprint`, `Guardrails`) by default
-- Optional plug-in Phase 2 headings (`First-Principles Truth`, `Asset Consistency Lock`, `Architecture & Data Flow`, `Distribution & Platform Mechanics`) only when requested via `--pillars`
-- Mandatory Phase 3 synthesis headings (`Immediate Next`, `Guardrails`, `Reusable`)
-- Valid top-level JSON object when `--handoff` is provided
-- Strict `.polymath_cache/STATE.md` presence in `--mode deep` (warns otherwise)
+Want to share a reusable domain plug-in (for example: *legal contract review*, *academic literature synthesis*, *marathon tapering*, or *hardware prototyping*)?
+
+1. Copy `skills/polymath-architect/references/custom/PLUGIN_TEMPLATE.md` to `skills/polymath-architect/references/custom/<your-slug>.md` (lowercase kebab-case).
+2. Fill every section with concrete trigger keywords, measurable headings, a real Good vs. Bad example, and domain-specific guardrails.
+3. Validate locally:
+   ```bash
+   PY_BIN=$(command -v python3 || command -v python)
+   "$PY_BIN" skills/polymath-architect/scripts/verify_gate.py --validate-plugin skills/polymath-architect/references/custom/<your-slug>.md
+   ```
+4. Open a pull request adding **only** your validated file inside `references/custom/` (do not modify core files).
 
 ## License
 
