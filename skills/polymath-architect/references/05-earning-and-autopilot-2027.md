@@ -2,17 +2,26 @@
 
 Use this optional plug-in strictly during Phase 2 when the user explicitly asks about online earning, 2027 income strategies, or lazy/autopilot digital asset workflows. Keep it completely silent on unrelated tasks. Never promise "guaranteed passive cash"; anchor every projection in unit math, real distribution mechanics, `$0` upfront tools, and honest automation boundaries.
 
-## Mandatory Live Multi-Source Learning Protocol
+## Mandatory Live Multi-Source Learning Protocol (Autonomous Expanding Search)
 
-**NEVER** rely solely on stale training memory for online earning methods, marketplace fees, or platform algorithms.
+**NEVER** rely solely on stale training memory—and **never** restrict research to a small hardcoded list of websites. Whenever live web search or browsing tools are available in the host agent (Google Antigravity, Claude Code, Cursor), execute this **Autonomous Expanding Search Protocol**:
 
-Whenever web search or browsing tools are available in the host agent (Google Antigravity, Claude Code, Cursor), actively research **at least 3 distinct live sources** before proposing a plan:
+### Unrestricted Dynamic Source Discovery
 
-1. **Community & Real-World Proof:** Scan recent practitioner threads and revenue post-mortems (for example: Reddit `r/SideProject`, `r/Entrepreneur`, `r/freelance`, and X/Twitter indie builders).
-2. **Marketplaces & Demand Signals:** Check live pricing, best-seller velocity, and buyer pain reviews (for example: Gumroad, Product Hunt, Fiverr/Upwork trending gigs, and AI tool/skill directories).
-3. **Creator & Trend Channels:** Inspect current open-source demand and workflow teardowns (for example: YouTube case studies and GitHub trending repositories).
+Autonomously search *anywhere* on the live web where high-earning skills, emerging market gaps, or real revenue proof exist, dynamically selecting the best platforms based on the user's **target income, timeline, and skill level**:
 
-- **Required Synthesis:** Summarize what is *actually working right now* (observed pricing, verified demand signals, and saturation filters), and explicitly discard outdated, dead, or scammy tactics.
+- **Builder & Founder Hubs:** IndieHackers, Hacker News, X/Twitter, Reddit, LinkedIn, and niche maker communities.
+- **Live Money Marketplaces:** Gumroad, Upwork, Fiverr, Product Hunt, AppSumo, Whop, Etsy, Chrome Web Store, and Lemon Squeezy storefronts.
+- **Tech & AI Ecosystems:** GitHub Trending, HuggingFace, AI Agent/Skill directories, and automation forums (such as n8n and Make).
+- **Deep Learning & Case Studies:** YouTube breakdowns, Substack newsletters, niche B2B communities, and job boards revealing high-paying contract skills.
+
+### 2-Hop "Follow-the-Money" Verification Loop
+
+1. **Hop 1 (Discovery):** Search broadly across hubs, ecosystems, or trend channels to spot emerging high-earning skills, rising workflows, or underserved problems.
+2. **Hop 2 (Proof Expansion):** Automatically pivot to a *different* live platform—especially a payment marketplace or contract board—to verify **real buyer demand and current pricing** (for example: if a trend appears on X/YouTube, check Gumroad, Upwork, or AppSumo to confirm people are paying for it right now).
+3. **Strict Discard Rule:** Immediately drop any method showing only hype, views, or engagement with **zero verified payment proof**.
+
+- **Required Synthesis:** Summarize what is *actually earning right now* (observed pricing, demand proof across hops, and saturation filters), and explicitly discard outdated or scammy tactics.
 - **No-Web-Tool Fallback (Transparent Disclosure):** If the host environment has **NO** live web search or browsing tool enabled, explicitly inform the user *before* proceeding, and offer to work either from links/screenshots/data they paste directly or from clearly labeled verified evergreen frameworks.
 
 ## Mandatory Output Headings
@@ -138,7 +147,7 @@ When the user has minimal time or wants hands-off operation, architect a **"Buil
 
 ## Handoff Checklist (Before Leaving Plug-In E)
 
-- [ ] Checked 3+ distinct live sources (community proof, marketplace demand, creator/trend channels) OR explicitly disclosed no web tool is enabled.
+- [ ] Executed Autonomous Expanding Search + 2-Hop "Follow-the-Money" verification (cross-platform payment proof) OR explicitly disclosed no web tool is enabled.
 - [ ] All three exact mandatory headings are present.
 - [ ] Lists 2–3 non-saturated `$0` methods and explicitly filters out scams/slow myths.
 - [ ] Includes exact net-after-fee unit math, traffic estimate, and global/Indian payout rails.
