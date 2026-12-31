@@ -1,0 +1,89 @@
+name: Validate Skill Repository
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate SKILL.md and verify_gate.py
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify SKILL.md exists and is under 500 lines
+        shell: bash
+        run: |
+          set -euo pipefail
+          SKILL_FILE="skills/polymath-architect/SKILL.md"
+          if [ ! -f "$SKILL_FILE" ]; then
+            echo "::error::Missing required file: $SKILL_FILE"
+            exit 1
+          fi
+          LINE_COUNT=$(wc -l < "$SKILL_FILE" | tr -d ' ')
+          echo "$SKILL_FILE line count: $LINE_COUNT"
+          if [ "$LINE_COUNT" -ge 500 ]; then
+            echo "::error::$SKILL_FILE has $LINE_COUNT lines (must be strictly under 500)."
+            exit 1
+          fi
+
+      - name: Validate YAML frontmatter in SKILL.md
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          skill_path = Path("skills/polymath-architect/SKILL.md")
+          text = skill_path.read_text(encoding="utf-8")
+
+          match = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", text, re.DOTALL)
+          if not match:
+              print("ERROR: SKILL.md must start with valid YAML frontmatter delimited by ---.", file=sys.stderr)
+              sys.exit(1)
+
+          frontmatter = match.group(1)
+          fields = {}
+          for raw_line in frontmatter.splitlines():
+              line = raw_line.strip()
+              if not line or line.startswith("#"):
+                  continue
+              if ":" not in line:
+                  print(f"ERROR: Invalid frontmatter line (missing colon): {raw_line}", file=sys.stderr)
+                  sys.exit(1)
+              key, value = line.split(":", 1)
+              key = key.strip()
+              value = value.strip()
+              if not value:
+                  print(f"ERROR: Empty frontmatter value for key '{key}'.", file=sys.stderr)
+                  sys.exit(1)
+              fields[key] = value
+
+          for required_key in ("name", "description"):
+              if required_key not in fields:
+                  print(f"ERROR: Missing required frontmatter key '{required_key}'.", file=sys.stderr)
+                  sys.exit(1)
+
+          if fields["name"] != "polymath-architect":
+              print(f"ERROR: Unexpected name '{fields['name']}' (expected 'polymath-architect').", file=sys.stderr)
+              sys.exit(1)
+
+          print("YAML frontmatter valid:", ", ".join(sorted(fields.keys())))
+          PY
+
+      - name: Compile verify_gate.py cleanly
+        run: python -m py_compile skills/polymath-architect/scripts/verify_gate.py
