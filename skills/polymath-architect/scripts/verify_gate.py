@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic cross-platform validation gate (v3.0) for polymath-architect.
+"""Deterministic cross-platform validation gate (v3.1) for polymath-architect.
 
 Uses only the Python standard library (pathlib, argparse, re, json, sys) so it
 runs identically on Windows, macOS, and Linux under Python 3.
@@ -15,7 +15,13 @@ import sys
 
 MIN_CHAR_COUNT = 300
 
-PILLAR_HEADINGS: dict[str, tuple[str, str]] = {
+UNIVERSAL_HEADINGS: tuple[tuple[str, str], ...] = (
+    ("First-Principles", "### 1. First-Principles Deconstruction"),
+    ("Execution Blueprint", "### 3. Execution Blueprint & Milestones"),
+    ("Guardrails", "### 4. Failure Modes & Guardrails"),
+)
+
+PLUGIN_HEADINGS: dict[str, tuple[str, str]] = {
     "A": (
         "First-Principles Truth",
         "### 1. First-Principles Truth vs. Common Myth",
@@ -72,7 +78,7 @@ ANTI_FLUFF_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 
 
 def parse_pillars(raw: str | None) -> tuple[list[str], list[str]]:
-    """Parse and validate a comma-separated list of pillar codes."""
+    """Parse optional plug-in codes; accepts UNIVERSAL or A, B, C, D."""
     if not raw:
         return [], []
 
@@ -82,11 +88,11 @@ def parse_pillars(raw: str | None) -> tuple[list[str], list[str]]:
 
     for token in raw.split(","):
         code = token.strip().upper()
-        if not code:
+        if not code or code == "UNIVERSAL":
             continue
-        if code not in PILLAR_HEADINGS:
+        if code not in PLUGIN_HEADINGS:
             errors.append(
-                f"Invalid pillar code '{token.strip()}'. Expected comma-separated values from: A, B, C, D."
+                f"Invalid optional plug-in code '{token.strip()}'. Expected UNIVERSAL or comma-separated values from: A, B, C, D."
             )
             continue
         if code not in seen:
@@ -163,12 +169,12 @@ def validate_handoff_json(handoff_path: Path) -> list[str]:
 def validate_draft(
     phase: int,
     file_path: Path,
-    pillars_raw: str | None,
+    pillars_raw: str | None = None,
     handoff_raw: str | None = None,
     mode: str | None = None,
     state_raw: str = ".polymath_cache/STATE.md",
 ) -> tuple[list[str], list[str]]:
-    """Run all deterministic v3.0 validation checks and return (errors, warnings)."""
+    """Run all deterministic v3.1 validation checks and return (errors, warnings)."""
     errors: list[str] = []
     warnings: list[str] = []
 
@@ -202,13 +208,20 @@ def validate_draft(
     headings = extract_headings(content)
 
     if phase == 2:
-        pillars, pillar_errors = parse_pillars(pillars_raw)
-        errors.extend(pillar_errors)
-        for code in pillars:
-            required_phrase, example_heading = PILLAR_HEADINGS[code]
+        for required_phrase, example_heading in UNIVERSAL_HEADINGS:
+            if not any(required_phrase.lower() in heading.lower() for heading in headings):
+                errors.append(
+                    f"Missing required Universal Engine heading containing '{required_phrase}' "
+                    f"(expected format like '{example_heading}')."
+                )
+
+        plugins, plugin_errors = parse_pillars(pillars_raw)
+        errors.extend(plugin_errors)
+        for code in plugins:
+            required_phrase, example_heading = PLUGIN_HEADINGS[code]
             if not any(required_phrase in heading for heading in headings):
                 errors.append(
-                    f"Missing required Pillar {code} heading containing '{required_phrase}' "
+                    f"Missing required optional plug-in {code} heading containing '{required_phrase}' "
                     f"(expected format like '{example_heading}')."
                 )
     elif phase == 3:
@@ -238,7 +251,7 @@ def validate_draft(
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Validate polymath-architect v3.0 Phase 2 and Phase 3 Markdown drafts and state files."
+        description="Validate polymath-architect v3.1 Universal Engine and optional plug-in drafts."
     )
     parser.add_argument(
         "--phase",
@@ -255,12 +268,12 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--pillars",
         default=None,
-        help="Optional comma-separated active pillars for Phase 2 (e.g., A,B,C,D).",
+        help="Optional plug-in codes for Phase 2 (omit or pass UNIVERSAL for domain-agnostic runs; or e.g. A,C).",
     )
     parser.add_argument(
         "--handoff",
         default=None,
-        help="Optional path to HANDOFF.json to verify valid JSON structure (e.g., .polymath_cache/HANDOFF.json).",
+        help="Optional path to HANDOFF.json to verify valid JSON object (e.g., .polymath_cache/HANDOFF.json).",
     )
     parser.add_argument(
         "--mode",
@@ -303,8 +316,12 @@ def main(argv: list[str] | None = None) -> int:
     details: list[str] = [f"Phase {args.phase}"]
     if args.mode:
         details.append(f"mode={args.mode}")
-    if args.phase == 2 and args.pillars:
-        details.append(f"pillars={args.pillars.upper()}")
+    if args.phase == 2:
+        plugins, _ = parse_pillars(args.pillars)
+        if plugins:
+            details.append(f"scope=UNIVERSAL+{','.join(plugins)}")
+        else:
+            details.append("scope=UNIVERSAL")
     if args.handoff:
         details.append("handoff=OK")
     details.append(f"{char_count} chars")

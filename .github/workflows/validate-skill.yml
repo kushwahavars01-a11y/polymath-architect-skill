@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate SKILL.md, References, and verify_gate.py
+    name: Validate SKILL.md, Universal Engine, Plug-Ins, and verify_gate.py
     runs-on: ubuntu-latest
 
     steps:
@@ -25,13 +25,14 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Verify SKILL.md and all 4 reference files exist
+      - name: Verify SKILL.md, universal backbone, and all optional plug-ins exist
         shell: bash
         run: |
           set -euo pipefail
           SKILL_FILE="skills/polymath-architect/SKILL.md"
           REQUIRED_FILES=(
             "$SKILL_FILE"
+            "skills/polymath-architect/references/00-universal-engine.md"
             "skills/polymath-architect/references/01-research-and-gap-hunter.md"
             "skills/polymath-architect/references/02-story-and-visual-director.md"
             "skills/polymath-architect/references/03-system-and-automation-arch.md"
@@ -95,8 +96,8 @@ jobs:
               print(f"ERROR: Unexpected name '{fields['name']}' (expected 'polymath-architect').", file=sys.stderr)
               sys.exit(1)
 
-          if fields["version"] != "3.0.0":
-              print(f"ERROR: Unexpected version '{fields['version']}' (expected '3.0.0').", file=sys.stderr)
+          if fields["version"] != "3.1.0":
+              print(f"ERROR: Unexpected version '{fields['version']}' (expected '3.1.0').", file=sys.stderr)
               sys.exit(1)
 
           print("YAML frontmatter valid:", ", ".join(sorted(fields.keys())))

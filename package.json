@@ -1,15 +1,15 @@
 {
   "name": "polymath-architect-skill",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "private": true,
-  "description": "Open-source Agent Skill repository for multi-disciplinary orchestration, storytelling, zero-cost automation, and growth/monetization.",
+  "description": "Domain-agnostic Universal Polymath Agent Skill with optional plug-ins for research, storytelling, automation, and growth.",
   "license": "MIT",
   "files": [
     "skills/"
   ],
   "scripts": {
-    "dev": "node -e \"const http=require('http');const port=process.env.PORT||3000;http.createServer((req,res)=>{res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8'});res.end('polymath-architect-skill v3.0.0 (Pure Agent Skill Repository)\\n\\nInstall: npx skills add kushwahavars01-a11y/polymath-architect-skill\\n');}).listen(port,'0.0.0.0',()=>console.log('Skill repo status server listening on http://localhost:'+port));\"",
-    "validate": "sh -c 'PY=$(command -v python3 || command -v python) && \"$PY\" -c \"from pathlib import Path; refs=[\\\"skills/polymath-architect/SKILL.md\\\",\\\"skills/polymath-architect/references/01-research-and-gap-hunter.md\\\",\\\"skills/polymath-architect/references/02-story-and-visual-director.md\\\",\\\"skills/polymath-architect/references/03-system-and-automation-arch.md\\\",\\\"skills/polymath-architect/references/04-growth-and-monetization.md\\\"]; [(_ for _ in ()).throw(AssertionError(r)) if not Path(r).is_file() else None for r in refs]; assert len(Path(refs[0]).read_text(encoding=\\\"utf-8\\\").splitlines()) < 240; v=Path(\\\"skills/polymath-architect/scripts/verify_gate.py\\\"); compile(v.read_text(encoding=\\\"utf-8\\\"), str(v), \\\"exec\\\"); print(\\\"Skill repository v3.0 validation passed.\\\")\"'",
+    "dev": "node -e \"const http=require('http');const port=process.env.PORT||3000;http.createServer((req,res)=>{res.writeHead(200,{'Content-Type':'text/plain; charset=utf-8'});res.end('polymath-architect-skill v3.1.0 (Universal Agent Skill Repository)\\n\\nInstall: npx skills add kushwahavars01-a11y/polymath-architect-skill\\n');}).listen(port,'0.0.0.0',()=>console.log('Skill repo status server listening on http://localhost:'+port));\"",
+    "validate": "sh -c 'PY=$(command -v python3 || command -v python) && \"$PY\" -c \"from pathlib import Path; refs=[\\\"skills/polymath-architect/SKILL.md\\\",\\\"skills/polymath-architect/references/00-universal-engine.md\\\",\\\"skills/polymath-architect/references/01-research-and-gap-hunter.md\\\",\\\"skills/polymath-architect/references/02-story-and-visual-director.md\\\",\\\"skills/polymath-architect/references/03-system-and-automation-arch.md\\\",\\\"skills/polymath-architect/references/04-growth-and-monetization.md\\\"]; [(_ for _ in ()).throw(AssertionError(r)) if not Path(r).is_file() else None for r in refs]; assert len(Path(refs[0]).read_text(encoding=\\\"utf-8\\\").splitlines()) < 230; v=Path(\\\"skills/polymath-architect/scripts/verify_gate.py\\\"); compile(v.read_text(encoding=\\\"utf-8\\\"), str(v), \\\"exec\\\"); print(\\\"Skill repository v3.1 validation passed.\\\")\"'",
     "build": "npm run validate",
     "lint": "npm run validate"
   }
