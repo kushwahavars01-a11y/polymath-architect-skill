@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Deterministic cross-platform validation gate for polymath-architect drafts.
+"""Deterministic cross-platform validation gate (v3.0) for polymath-architect.
 
-Uses only the Python standard library and pathlib so it runs identically on
-Windows, macOS, and Linux under Python 3.
+Uses only the Python standard library (pathlib, argparse, re, json, sys) so it
+runs identically on Windows, macOS, and Linux under Python 3.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 import re
 import sys
@@ -27,6 +28,10 @@ PILLAR_HEADINGS: dict[str, tuple[str, str]] = {
         "Architecture & Data Flow",
         "### 1. Architecture & Data Flow",
     ),
+    "D": (
+        "Distribution & Platform Mechanics",
+        "### 1. Distribution & Platform Mechanics",
+    ),
 }
 
 PHASE_3_SECTIONS: tuple[tuple[str, str], ...] = (
@@ -40,6 +45,29 @@ PLACEHOLDER_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("TBD", re.compile(r"\bTBD\b", re.IGNORECASE)),
     ("[insert ...]", re.compile(r"\[\s*insert\b[^\]]*\]", re.IGNORECASE)),
     ("[your ...]", re.compile(r"\[\s*your\b[^\]]*\]", re.IGNORECASE)),
+)
+
+ANTI_FLUFF_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
+    (
+        "in today's fast-paced world",
+        re.compile(r"\bin today['’]s fast[- ]paced world\b", re.IGNORECASE),
+    ),
+    (
+        "delve into",
+        re.compile(r"\bdelve into\b", re.IGNORECASE),
+    ),
+    (
+        "game-changer",
+        re.compile(r"\bgame[- ]changer\b", re.IGNORECASE),
+    ),
+    (
+        "unlock the power of",
+        re.compile(r"\bunlock the power of\b", re.IGNORECASE),
+    ),
+    (
+        "tapestry of",
+        re.compile(r"\btapestry of\b", re.IGNORECASE),
+    ),
 )
 
 
@@ -58,7 +86,7 @@ def parse_pillars(raw: str | None) -> tuple[list[str], list[str]]:
             continue
         if code not in PILLAR_HEADINGS:
             errors.append(
-                f"Invalid pillar code '{token.strip()}'. Expected comma-separated values from: A, B, C."
+                f"Invalid pillar code '{token.strip()}'. Expected comma-separated values from: A, B, C, D."
             )
             continue
         if code not in seen:
@@ -84,36 +112,77 @@ def extract_headings(content: str) -> list[str]:
     return headings
 
 
-def find_placeholder_errors(content: str) -> list[str]:
-    """Detect banned placeholder markers with line numbers."""
+def find_pattern_errors(
+    content: str,
+    patterns: tuple[tuple[str, re.Pattern[str]], ...],
+    category_label: str,
+) -> list[str]:
+    """Detect banned markers or clichés with exact line numbers."""
     errors: list[str] = []
 
     for line_num, line in enumerate(content.splitlines(), start=1):
-        for label, pattern in PLACEHOLDER_PATTERNS:
+        for label, pattern in patterns:
             for match in pattern.finditer(line):
                 snippet = match.group(0)
                 errors.append(
-                    f"Banned placeholder '{snippet}' ({label}) found on line {line_num}."
+                    f"{category_label} '{snippet}' ({label}) found on line {line_num}."
                 )
 
     return errors
 
 
-def validate_draft(phase: int, file_path: Path, pillars_raw: str | None) -> list[str]:
-    """Run all deterministic validation checks and return error messages."""
+def validate_handoff_json(handoff_path: Path) -> list[str]:
+    """Validate that HANDOFF.json exists, is UTF-8, and parses as a JSON object."""
+    if not handoff_path.exists():
+        return [f"Handoff JSON file not found: {handoff_path}"]
+    if not handoff_path.is_file():
+        return [f"Handoff path is not a regular file: {handoff_path}"]
+
+    try:
+        raw = handoff_path.read_text(encoding="utf-8")
+    except OSError as exc:
+        return [f"Unable to read handoff file '{handoff_path}': {exc}"]
+    except UnicodeDecodeError as exc:
+        return [f"Handoff file '{handoff_path}' is not valid UTF-8: {exc}"]
+
+    try:
+        parsed = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        return [
+            f"Invalid JSON in handoff file '{handoff_path}' at line {exc.lineno}, column {exc.colno}: {exc.msg}"
+        ]
+
+    if not isinstance(parsed, dict):
+        return [
+            f"Handoff file '{handoff_path}' must contain a top-level JSON object ({{...}}), got {type(parsed).__name__}."
+        ]
+
+    return []
+
+
+def validate_draft(
+    phase: int,
+    file_path: Path,
+    pillars_raw: str | None,
+    handoff_raw: str | None = None,
+    mode: str | None = None,
+    state_raw: str = ".polymath_cache/STATE.md",
+) -> tuple[list[str], list[str]]:
+    """Run all deterministic v3.0 validation checks and return (errors, warnings)."""
     errors: list[str] = []
+    warnings: list[str] = []
 
     if not file_path.exists():
-        return [f"Draft file not found: {file_path}"]
+        return [f"Draft file not found: {file_path}"], warnings
     if not file_path.is_file():
-        return [f"Target path is not a regular file: {file_path}"]
+        return [f"Target path is not a regular file: {file_path}"], warnings
 
     try:
         content = file_path.read_text(encoding="utf-8")
     except OSError as exc:
-        return [f"Unable to read draft file '{file_path}': {exc}"]
+        return [f"Unable to read draft file '{file_path}': {exc}"], warnings
     except UnicodeDecodeError as exc:
-        return [f"Draft file '{file_path}' is not valid UTF-8: {exc}"]
+        return [f"Draft file '{file_path}' is not valid UTF-8: {exc}"], warnings
 
     char_count = len(content.strip())
     if char_count < MIN_CHAR_COUNT:
@@ -121,7 +190,8 @@ def validate_draft(phase: int, file_path: Path, pillars_raw: str | None) -> list
             f"Draft is too short ({char_count} characters). Minimum required length is {MIN_CHAR_COUNT} characters."
         )
 
-    errors.extend(find_placeholder_errors(content))
+    errors.extend(find_pattern_errors(content, PLACEHOLDER_PATTERNS, "Banned placeholder"))
+    errors.extend(find_pattern_errors(content, ANTI_FLUFF_PATTERNS, "Anti-fluff cliché"))
 
     fence_count = content.count("```")
     if fence_count % 2 != 0:
@@ -149,12 +219,26 @@ def validate_draft(phase: int, file_path: Path, pillars_raw: str | None) -> list
                     f"(expected format like '{example_heading}')."
                 )
 
-    return errors
+    if handoff_raw is not None:
+        errors.extend(validate_handoff_json(Path(handoff_raw)))
+
+    state_path = Path(state_raw)
+    if not state_path.exists():
+        if mode == "deep":
+            errors.append(
+                f"Missing required persistent state file in --deep mode: {state_path}"
+            )
+        else:
+            warnings.append(
+                f"Persistent state file not found: {state_path} (recommended for session resume; enforced strictly in --deep mode)."
+            )
+
+    return errors, warnings
 
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Validate polymath-architect Phase 2 and Phase 3 Markdown drafts."
+        description="Validate polymath-architect v3.0 Phase 2 and Phase 3 Markdown drafts and state files."
     )
     parser.add_argument(
         "--phase",
@@ -171,7 +255,23 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--pillars",
         default=None,
-        help="Optional comma-separated active pillars for Phase 2 (e.g., A,B).",
+        help="Optional comma-separated active pillars for Phase 2 (e.g., A,B,C,D).",
+    )
+    parser.add_argument(
+        "--handoff",
+        default=None,
+        help="Optional path to HANDOFF.json to verify valid JSON structure (e.g., .polymath_cache/HANDOFF.json).",
+    )
+    parser.add_argument(
+        "--mode",
+        choices=("deep", "fast", "audit"),
+        default=None,
+        help="Optional execution mode; enforces STATE.md presence strictly when set to 'deep'.",
+    )
+    parser.add_argument(
+        "--state",
+        default=".polymath_cache/STATE.md",
+        help="Path to persistent STATE.md file (default: .polymath_cache/STATE.md).",
     )
     return parser
 
@@ -181,7 +281,17 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     draft_path = Path(args.file)
-    errors = validate_draft(args.phase, draft_path, args.pillars)
+    errors, warnings = validate_draft(
+        phase=args.phase,
+        file_path=draft_path,
+        pillars_raw=args.pillars,
+        handoff_raw=args.handoff,
+        mode=args.mode,
+        state_raw=args.state,
+    )
+
+    for warning in warnings:
+        print(f"WARNING: {warning}", file=sys.stderr)
 
     if errors:
         print(f"VALIDATION GATE FAILED (Phase {args.phase}):", file=sys.stderr)
@@ -190,8 +300,15 @@ def main(argv: list[str] | None = None) -> int:
         return 1
 
     char_count = len(draft_path.read_text(encoding="utf-8").strip())
-    pillar_note = f", pillars={args.pillars.upper()}" if args.phase == 2 and args.pillars else ""
-    print(f"VALIDATION GATE PASSED (Phase {args.phase}{pillar_note}, {char_count} chars).")
+    details: list[str] = [f"Phase {args.phase}"]
+    if args.mode:
+        details.append(f"mode={args.mode}")
+    if args.phase == 2 and args.pillars:
+        details.append(f"pillars={args.pillars.upper()}")
+    if args.handoff:
+        details.append("handoff=OK")
+    details.append(f"{char_count} chars")
+    print(f"VALIDATION GATE PASSED ({', '.join(details)}).")
     return 0
 
 

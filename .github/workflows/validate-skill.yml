@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   validate:
-    name: Validate SKILL.md and verify_gate.py
+    name: Validate SKILL.md, References, and verify_gate.py
     runs-on: ubuntu-latest
 
     steps:
@@ -25,15 +25,28 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Verify SKILL.md exists and is under 500 lines
+      - name: Verify SKILL.md and all 4 reference files exist
         shell: bash
         run: |
           set -euo pipefail
           SKILL_FILE="skills/polymath-architect/SKILL.md"
-          if [ ! -f "$SKILL_FILE" ]; then
-            echo "::error::Missing required file: $SKILL_FILE"
-            exit 1
-          fi
+          REQUIRED_FILES=(
+            "$SKILL_FILE"
+            "skills/polymath-architect/references/01-research-and-gap-hunter.md"
+            "skills/polymath-architect/references/02-story-and-visual-director.md"
+            "skills/polymath-architect/references/03-system-and-automation-arch.md"
+            "skills/polymath-architect/references/04-growth-and-monetization.md"
+            "skills/polymath-architect/scripts/verify_gate.py"
+          )
+
+          for file in "${REQUIRED_FILES[@]}"; do
+            if [ ! -f "$file" ]; then
+              echo "::error::Missing required file: $file"
+              exit 1
+            fi
+            echo "Found: $file"
+          done
+
           LINE_COUNT=$(wc -l < "$SKILL_FILE" | tr -d ' ')
           echo "$SKILL_FILE line count: $LINE_COUNT"
           if [ "$LINE_COUNT" -ge 500 ]; then
@@ -73,13 +86,17 @@ jobs:
                   sys.exit(1)
               fields[key] = value
 
-          for required_key in ("name", "description"):
+          for required_key in ("name", "version", "description"):
               if required_key not in fields:
                   print(f"ERROR: Missing required frontmatter key '{required_key}'.", file=sys.stderr)
                   sys.exit(1)
 
           if fields["name"] != "polymath-architect":
               print(f"ERROR: Unexpected name '{fields['name']}' (expected 'polymath-architect').", file=sys.stderr)
+              sys.exit(1)
+
+          if fields["version"] != "3.0.0":
+              print(f"ERROR: Unexpected version '{fields['version']}' (expected '3.0.0').", file=sys.stderr)
               sys.exit(1)
 
           print("YAML frontmatter valid:", ", ".join(sorted(fields.keys())))
