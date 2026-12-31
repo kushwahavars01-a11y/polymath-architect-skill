@@ -21,22 +21,22 @@ UNIVERSAL_HEADINGS: tuple[tuple[str, str], ...] = (
     ("Guardrails", "### 4. Failure Modes & Guardrails"),
 )
 
-PLUGIN_HEADINGS: dict[str, tuple[str, str]] = {
+PLUGIN_HEADINGS: dict[str, tuple[tuple[str, str], ...]] = {
     "A": (
-        "First-Principles Truth",
-        "### 1. First-Principles Truth vs. Common Myth",
+        ("First-Principles Truth", "### 1. First-Principles Truth vs. Common Myth"),
     ),
     "B": (
-        "Asset Consistency Lock",
-        "### 1. Asset Consistency Lock",
+        ("Asset Consistency Lock", "### 1. Asset Consistency Lock"),
     ),
     "C": (
-        "Architecture & Data Flow",
-        "### 1. Architecture & Data Flow",
+        ("Architecture & Data Flow", "### 1. Architecture & Data Flow"),
     ),
     "D": (
-        "Distribution & Platform Mechanics",
-        "### 1. Distribution & Platform Mechanics",
+        ("Distribution & Platform Mechanics", "### 1. Distribution & Platform Mechanics"),
+    ),
+    "E": (
+        ("2027 Platform & Method Radar", "### 1. 2027 Platform & Method Radar"),
+        ("Lazy Mode: 100% Autopilot Workflow", "### 3. Lazy Mode: 100% Autopilot Workflow"),
     ),
 }
 
@@ -92,7 +92,7 @@ def parse_pillars(raw: str | None) -> tuple[list[str], list[str]]:
             continue
         if code not in PLUGIN_HEADINGS:
             errors.append(
-                f"Invalid optional plug-in code '{token.strip()}'. Expected UNIVERSAL or comma-separated values from: A, B, C, D."
+                f"Invalid optional plug-in code '{token.strip()}'. Expected UNIVERSAL or comma-separated values from: A, B, C, D, E."
             )
             continue
         if code not in seen:
@@ -273,12 +273,12 @@ def validate_draft(
         plugins, plugin_errors = parse_pillars(pillars_raw)
         errors.extend(plugin_errors)
         for code in plugins:
-            required_phrase, example_heading = PLUGIN_HEADINGS[code]
-            if not any(required_phrase in heading for heading in headings):
-                errors.append(
-                    f"Missing required optional plug-in {code} heading containing '{required_phrase}' "
-                    f"(expected format like '{example_heading}')."
-                )
+            for required_phrase, example_heading in PLUGIN_HEADINGS[code]:
+                if not any(required_phrase in heading for heading in headings):
+                    errors.append(
+                        f"Missing required optional plug-in {code} heading containing '{required_phrase}' "
+                        f"(expected format like '{example_heading}')."
+                    )
     elif phase == 3:
         for required_phrase, example_heading in PHASE_3_SECTIONS:
             if not any(required_phrase.lower() in heading.lower() for heading in headings):
@@ -323,7 +323,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--pillars",
         default=None,
-        help="Optional plug-in codes for Phase 2 (omit or pass UNIVERSAL for domain-agnostic runs; or e.g. A,C).",
+        help="Optional plug-in codes for Phase 2 (omit or pass UNIVERSAL for domain-agnostic runs; or e.g. A,C,E).",
     )
     parser.add_argument(
         "--handoff",

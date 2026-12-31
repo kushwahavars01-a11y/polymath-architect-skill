@@ -5,13 +5,13 @@ A **self-evolving, domain-agnostic Universal Polymath Agent Skill** built for **
 ## What's New in v4.1
 
 - **Phase 0 Creative Onboarding:** Greeting the skill or asking what it can do never dumps dry file lists or technical menus—it opens with 5 creative, diverse possibilities, a 1-line explanation of how it adapts, self-corrects, and evolves, and an open prompt to tackle your first idea.
-- **Silent Opt-In Plug-Ins:** Pre-built plug-ins (`01`–`04`) and saved `references/custom/` skills stay completely invisible by default. Nothing old is ever listed or forced onto you—plug-ins load *only* when explicitly requested or unmistakably required, otherwise every run starts fresh on `00-universal-engine.md`.
+- **Silent Opt-In Plug-Ins:** Pre-built plug-ins (`01`–`05`) and saved `references/custom/` skills stay completely invisible by default. Nothing old is ever listed or forced onto you—plug-ins load *only* when explicitly requested or unmistakably required, otherwise every run starts fresh on `00-universal-engine.md`.
 
 ## Core Self-Evolving Architecture (v4.0+)
 
 - **Phase 4 Auto-Plug-In Builder (Opt-In):** After finishing a task in a brand-new domain, the skill asks whether to save your tailored framework as a reusable plug-in inside `references/custom/<slug>.md` (following `references/custom/PLUGIN_TEMPLATE.md`).
 - **Persistent Learning Log (`.polymath_cache/EVOLUTION_LOG.md`):** Records your approved preferences, constraints, tone, and recurring corrections—quietly checked and applied during future runs.
-- **Self-Evolution Safety Lock:** Core files (`SKILL.md`, `00-universal-engine.md`, built-in `01`–`04` plug-ins, `PLUGIN_TEMPLATE.md`, and `verify_gate.py`) can **never** be overwritten by self-evolution.
+- **Self-Evolution Safety Lock:** Core files (`SKILL.md`, `00-universal-engine.md`, built-in `01`–`05` plug-ins, `PLUGIN_TEMPLATE.md`, and `verify_gate.py`) can **never** be overwritten by self-evolution.
 - **Custom Plug-In Gate (`--validate-plugin`):** `verify_gate.py` validates every auto-generated plug-in for Trigger Keywords, Mandatory Domain Headings, a Good vs. Bad Example, Guardrails, zero placeholders, and zero AI clichés before saving.
 - **Full v3.1 Backbone Retained:** Execution modes (`--deep`, `--fast`, `--audit`), Silent Red-Team Critic Loop (`>= 9/10`), dual persistence (`STATE.md` + `HANDOFF.json`), and optional `--pillars` validation.
 
@@ -31,6 +31,7 @@ A **self-evolving, domain-agnostic Universal Polymath Agent Skill** built for **
 | `B` | Story & Visual Director | `references/02-story-and-visual-director.md` | Scripts, character/background locks (`C1`, `BG1`), 5s beats, image/motion prompts, CTR packaging |
 | `C` | System & Automation Architect | `references/03-system-and-automation-arch.md` | Free-tier pipelines, ASCII data flow, modular specs, idempotency, verification/recovery commands |
 | `D` | Growth, SEO & Monetization | `references/04-growth-and-monetization.md` | Platform/SEO triggers, posting cadence, retention/conversion fixes, zero-ad revenue ladders |
+| `E` | 2027 Earning & Autopilot Engine | `references/05-earning-and-autopilot-2027.md` | 2027 online earning methods, exact global payout math, and build-once Lazy Mode autopilot workflows |
 
 ### Custom Self-Evolving Plug-Ins
 
@@ -82,6 +83,7 @@ npx skills add kushwahavars01-a11y/polymath-architect-skill
 │       │   ├── 02-story-and-visual-director.md
 │       │   ├── 03-system-and-automation-arch.md
 │       │   ├── 04-growth-and-monetization.md
+│       │   ├── 05-earning-and-autopilot-2027.md
 │       │   └── custom/
 │       │       └── PLUGIN_TEMPLATE.md
 │       └── scripts/
@@ -98,6 +100,7 @@ npx skills add kushwahavars01-a11y/polymath-architect-skill
 - **Startup Launch (Universal + Plug-Ins A, D):** *"`--deep` Plan a zero-ad beta launch for a niche B2B scheduling tool—find an unfair positioning wedge and a 45-day monetization ladder."*
 - **Coding & Automation Pipeline (Universal + Plug-In C):** *"`--deep` Architect an idempotent, free-tier GitHub Actions pipeline that validates Markdown specs and generates weekly release bundles."*
 - **Content Production (Universal + Plug-Ins B, D):** *"`--deep` Build a 60-second explainer script using locked 5-second visual beats plus a high-CTR YouTube packaging and retention plan."*
+- **2027 Online Earning / Lazy Mode (Universal + Plug-In E):** *"`--deep` Find 2027 zero-upfront online earning paths targeting $500/mo net and design a build-once autopilot workflow with global payout math."*
 - **Brutal Critique (Any Domain):** *"`--audit` Red-team this product roadmap / workout split / Python pipeline with exact line-by-line fixes."*
 
 ## Running the Validation Gate Directly

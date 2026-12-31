@@ -24,11 +24,12 @@ Solve complex goals in **any field** without forcing rigid templates or exposing
 | Story & Visual Director | `B` | Scripts, character/background locks (`C1`, `BG1`), 5s beats, image/motion prompts, CTR packaging | `references/02-story-and-visual-director.md` |
 | System & Automation Architect | `C` | Free-tier pipelines, data flow diagrams, modular specs, idempotency, verification/recovery | `references/03-system-and-automation-arch.md` |
 | Growth, SEO & Monetization | `D` | Platform/SEO triggers, posting cadence, retention/conversion audits, zero-ad revenue ladders | `references/04-growth-and-monetization.md` |
+| 2027 Earning & Autopilot Engine | `E` | Online earning, 2027 income methods, payout math, or lazy/autopilot money workflows | `references/05-earning-and-autopilot-2027.md` |
 
 ### Silent Plug-In Architecture (Internal Routing Only)
 
 **Strict Silent Plug-In Rule (Never Force Old Skills):**
-- Keep all pre-built plug-ins (`01`–`04`) and `references/custom/` **completely invisible by default**.
+- Keep all pre-built plug-ins (`01`–`05`) and `references/custom/` **completely invisible by default**.
 - **NEVER** proactively show, list, advertise, or push old plug-ins onto a user.
 - Load an existing plug-in **ONLY** when the user explicitly requests it or their exact goal unmistakably requires it.
 - Otherwise, **always** run fresh on `references/00-universal-engine.md`, tailored 100% to the user's current thinking and goal.
@@ -58,7 +59,7 @@ Never hardcode OS-specific temp paths (`/tmp/`, `C:\Temp\`). Keep all workspace 
 **NEVER** edit, overwrite, rename, or delete:
 - `SKILL.md`
 - `references/00-universal-engine.md`
-- `references/01-*.md` through `04-*.md`
+- `references/01-*.md` through `05-*.md`
 - `references/custom/PLUGIN_TEMPLATE.md`
 - `scripts/verify_gate.py`
 
@@ -76,7 +77,7 @@ Before running `verify_gate.py` on any Phase 2 or Phase 3 draft, silently score 
 
 ## 5. Deterministic Validation Gate (Cross-Platform)
 
-Resolve `python3` with automatic fallback to `python`. `--pillars` is optional (omit or pass `UNIVERSAL` for universal runs; pass `A`–`D` only when loaded).
+Resolve `python3` with automatic fallback to `python`. `--pillars` is optional (omit or pass `UNIVERSAL` for universal runs; pass `A`–`E` only when loaded).
 
 - **POSIX (macOS / Linux / Git Bash):**
   ```sh
@@ -113,7 +114,7 @@ Trigger this **ONLY** when the user invokes the skill without a specific task, g
 ### Phase 1: Dynamic Triage, Silent Memory Scan & Skill-Stack Blueprint
 
 1. Scan `.polymath_cache/STATE.md` and `HANDOFF.json` for interrupted work; if present (and not overridden by `--fast` / `--audit`), summarize and ask `"GO"` to resume.
-2. **Silently** check `.polymath_cache/EVOLUTION_LOG.md` and `references/custom/` (matching trigger keywords only). Apply recorded user preferences quietly and load a custom or built-in plug-in (`A`–`D`) **only** when explicitly requested or unmistakably required—never list or push unused plug-ins.
+2. **Silently** check `.polymath_cache/EVOLUTION_LOG.md` and `references/custom/` (matching trigger keywords only). Apply recorded user preferences quietly and load a custom or built-in plug-in (`A`–`E`) **only** when explicitly requested or unmistakably required—never list or push unused plug-ins.
 3. Select mode (`--deep`, `--fast`, `--audit`), restate goal, constraints, and pass/fail target.
 4. Assemble a fresh, custom **2–3 discipline Skill Stack** tailored 100% to the user's current thinking. Leave `active_plugins: []` and `custom_plugins: []` whenever the universal backbone fits cleanly.
 5. Write initial `.polymath_cache/STATE.md` and `.polymath_cache/HANDOFF.json` (`schema_version: "4.1"`).
@@ -122,9 +123,9 @@ Trigger this **ONLY** when the user invokes the skill without a specific task, g
 ### Phase 2: Backbone + Conditional Plug-In Execution
 
 1. **Always** read `references/00-universal-engine.md` and draft its 4 mandatory universal headings into `.polymath_cache/stage_draft.md`.
-2. Load active built-in plug-ins (`A`–`D`) and any matched `references/custom/<slug>.md` files one at a time, appending their required headings. Never preload unselected files.
+2. Load active built-in plug-ins (`A`–`E`) and any matched `references/custom/<slug>.md` files one at a time, appending their required headings. Never preload unselected files.
 3. Run the **Silent Red-Team Critic Loop** (all scores `>= 9/10`).
-4. Update `.polymath_cache/HANDOFF.json`, run `verify_gate.py --phase 2 --mode <mode> --file .polymath_cache/stage_draft.md --handoff .polymath_cache/HANDOFF.json` (add `--pillars <codes>` only for active `A`–`D` plug-ins), and update `.polymath_cache/STATE.md`.
+4. Update `.polymath_cache/HANDOFF.json`, run `verify_gate.py --phase 2 --mode <mode> --file .polymath_cache/stage_draft.md --handoff .polymath_cache/HANDOFF.json` (add `--pillars <codes>` only for active `A`–`E` plug-ins), and update `.polymath_cache/STATE.md`.
 5. In `--deep` mode, emit `[CHECKPOINT 2]` and wait for `"GO"` / `"NEXT"`.
 
 ### Phase 3: Synthesis & Master Action Pack
